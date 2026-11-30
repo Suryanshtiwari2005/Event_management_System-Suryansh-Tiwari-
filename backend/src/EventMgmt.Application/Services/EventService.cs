@@ -33,7 +33,7 @@ public class EventService
             .Include(e => e.Bookings)
             .AsQueryable();
 
-        if (currentUserRole == UserRoles.Participant)
+        if (currentUserRole != UserRoles.SuperAdmin)
         {
             query = query.Where(e => e.Status == EventStatus.Published);
         }
@@ -114,7 +114,7 @@ public class EventService
             .FirstOrDefaultAsync(e => e.Id == id, ct)
             ?? throw new NotFoundException("Event not found.");
 
-        if (currentUserRole == UserRoles.Participant && ev.Status == EventStatus.Draft)
+        if (ev.Status == EventStatus.Draft && currentUserRole != UserRoles.SuperAdmin && ev.OrganiserId != currentUserId)
             throw new ForbiddenException("This event is not published yet.");
 
         return MapToDto(ev, currentUserId);

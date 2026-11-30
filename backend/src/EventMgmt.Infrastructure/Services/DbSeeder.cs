@@ -86,6 +86,31 @@ public static class DbSeeder
             );
             await db.SaveChangesAsync();
         }
+
+        if (!await db.Bookings.AnyAsync())
+        {
+            var summit = await db.Events.FirstOrDefaultAsync(e => e.Title == ".NET 8 & Azure Cloud Summit 2026");
+            if (summit != null)
+            {
+                db.Bookings.Add(new Booking
+                {
+                    EventId = summit.Id,
+                    ParticipantId = participant.Id,
+                    Status = BookingStatus.Confirmed,
+                    BookedAt = DateTime.UtcNow
+                });
+                db.Notifications.Add(new Notification
+                {
+                    UserId = participant.Id,
+                    EventId = summit.Id,
+                    Type = NotificationType.BookingConfirmed,
+                    Title = $"Booking Confirmed: {summit.Title}",
+                    Message = $"Your seat for '{summit.Title}' on {summit.StartDateTime:dd MMM yyyy HH:mm} UTC is confirmed.",
+                    CreatedAt = DateTime.UtcNow
+                });
+                await db.SaveChangesAsync();
+            }
+        }
     }
 
     private static async Task<ApplicationUser> EnsureUserAsync(

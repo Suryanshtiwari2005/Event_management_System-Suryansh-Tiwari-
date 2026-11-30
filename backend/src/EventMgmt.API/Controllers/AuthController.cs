@@ -59,7 +59,7 @@ public class AuthController : ControllerBase
         return Ok(new
         {
             message = "If an account exists for that email, a password reset token has been generated.",
-            resetToken = _env.IsDevelopment() ? token : token // Returned for Capstone demo convenience
+            resetToken = _env.IsDevelopment() ? token : null
         });
     }
 

@@ -30,11 +30,6 @@ export function LoginPage() {
     }
   };
 
-  const fillDemo = (e: string, p: string) => {
-    setEmail(e);
-    setPassword(p);
-  };
-
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
@@ -93,33 +88,6 @@ export function LoginPage() {
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
-
-        <div className="mt-6 pt-5 border-t border-slate-100">
-          <p className="text-xs text-slate-500 text-center mb-2">Quick Demo Accounts</p>
-          <div className="grid grid-cols-3 gap-2">
-            <button
-              type="button"
-              onClick={() => fillDemo('admin@xyzevents.com', 'Admin@123')}
-              className="text-xs py-1.5 px-2 rounded-md bg-purple-50 text-purple-700 hover:bg-purple-100 font-medium"
-            >
-              Super Admin
-            </button>
-            <button
-              type="button"
-              onClick={() => fillDemo('organiser@xyzevents.com', 'Organiser@123')}
-              className="text-xs py-1.5 px-2 rounded-md bg-blue-50 text-blue-700 hover:bg-blue-100 font-medium"
-            >
-              Organiser
-            </button>
-            <button
-              type="button"
-              onClick={() => fillDemo('participant@xyzevents.com', 'Participant@123')}
-              className="text-xs py-1.5 px-2 rounded-md bg-teal-50 text-teal-700 hover:bg-teal-100 font-medium"
-            >
-              Participant
-            </button>
-          </div>
-        </div>
 
         <p className="text-sm text-slate-600 text-center mt-6">
           New participant?{' '}
